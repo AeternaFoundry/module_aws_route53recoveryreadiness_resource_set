@@ -40,5 +40,12 @@ resource "aws_route53recoveryreadiness_resource_set" "route53recoveryreadiness_r
       resource_arn     = resources.value.resource_arn
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 

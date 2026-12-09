@@ -21,6 +21,8 @@ Required:
 Optional:
     - tags
     - tags_all
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -46,6 +48,9 @@ EOT
       }))
       readiness_scopes = optional(list(string))
       resource_arn     = optional(string)
+    }))
+    timeouts = optional(object({
+      delete = optional(string)
     }))
   }))
   validation {
